@@ -12,21 +12,32 @@
         - "{{ playbook_dir }}/config.yml"
       tags: ['always']
 
-  roles:
-    - role: elliotweiser.osx-command-line-tools
-    - role: geerlingguy.mac.homebrew
+  tasks:
+    - name: Install command line tools.
+      import_role:
+        name: elliotweiser.osx-command-line-tools
+
+    - import_tasks: tasks/homebrew.yml
       tags: ['homebrew']
-    - role: geerlingguy.dotfiles
+
+    - name: Configure dotfiles.
+      import_role:
+        name: geerlingguy.dotfiles
       when: configure_dotfiles
       tags: ['dotfiles']
-    - role: geerlingguy.mac.mas
+
+    - name: Install Mac App Store applications.
+      import_role:
+        name: geerlingguy.mac.mas
       when: (mas_installed_apps | bool) or (mas_installed_app_ids | bool)
       tags: ['mas']
-    - role: geerlingguy.mac.dock
+
+    - name: Configure the Dock.
+      import_role:
+        name: geerlingguy.mac.dock
       when: configure_dock
       tags: ['dock']
 
-  tasks:
     - import_tasks: tasks/gh.yml
       when: configure_gh
       become: false
@@ -40,8 +51,8 @@
       when: configure_osx
       tags: ['osx']
 
-    - import_tasks: tasks/extra-packages.yml
-      tags: ['extra-packages']
+    - import_tasks: tasks/pipx.yml
+      tags: ['pipx']
 
     - import_tasks: tasks/starship.yml
       when: configure_starship

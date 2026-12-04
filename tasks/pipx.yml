@@ -1,0 +1,23 @@
+---
+- name: Install Python packages using pipx.
+  vars:
+    # pipx is installed by the Homebrew tasks.
+    pip_packages:
+      - mlflow
+      - dvc[s3]
+      - cookiecutter
+      - locust
+      - poethepoet
+  block:
+    - name: Ensure pipx is set up.
+      command: pipx ensurepath
+      changed_when: false
+
+    - name: Install global Python packages using pipx.
+      command: "pipx install {{ item.name | default(item) }}"
+      loop: "{{ pip_packages }}"
+      register: pipx_result
+      changed_when: "'installed package' in pipx_result.stdout"
+      failed_when:
+        - pipx_result.rc != 0
+        - "'already installed' not in pipx_result.stderr"

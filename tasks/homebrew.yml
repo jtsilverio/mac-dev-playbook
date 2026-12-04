@@ -1,0 +1,57 @@
+---
+- name: Install Homebrew packages and applications.
+  import_role:
+    name: geerlingguy.mac.homebrew
+  vars:
+    homebrew_installed_packages:
+      - git
+      - gh
+      - gpg
+      - httpie
+      - iperf
+      - libevent
+      - sqlite
+      - nmap
+      - readline
+      - openssl
+      - pv
+      - wget
+      - wrk
+      - zsh-history-substring-search
+      - zsh-autosuggestions
+      - zsh-syntax-highlighting
+      - pipx
+      - r
+      - neovim
+      - dockutil
+      - kubectl
+      - k9s
+      - fzf
+      - fd
+      - bat
+      - ripgrep
+      - jq
+
+    homebrew_cask_apps:
+      - 1password
+      - alacritty
+      - bitwarden
+      - firefox
+      - font-iosevka-nerd-font
+      - font-jetbrains-mono-nerd-font
+      - google-chrome
+      - slack
+      - visual-studio-code
+      - qgis
+      - raycast
+      - rectangle
+      - rstudio
+      - betterdisplay
+      - zotero
+      - scroll-reverser
+      - ghostty
+      - awscli
+      - bruno
+      - ticktick
+      - headlamp
+      - zen

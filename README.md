@@ -42,7 +42,7 @@ If you need to supply an SSH password (if you don't use SSH keys), make sure to 
 
 ### Running a specific set of tagged tasks
 
-You can filter which part of the provisioning process to run by specifying a set of tags using `ansible-playbook`'s `--tags` flag. The tags available include `dotfiles`, `homebrew`, `mas`, `extra-packages`, `osx`, and `gh`.
+You can filter which part of the provisioning process to run by specifying a set of tags using `ansible-playbook`'s `--tags` flag. The tags available include `dotfiles`, `homebrew`, `mas`, `pipx`, `osx`, and `gh`.
 
     ansible-playbook main.yml -K --tags "dotfiles,homebrew"
 
@@ -50,7 +50,9 @@ You can filter which part of the provisioning process to run by specifying a set
 
 Not everyone's development environment and preferred software configuration is the same.
 
-You can override any of the defaults configured in `default.config.yml` by creating a `config.yml` file and setting the overrides in that file. For example, you can customize the installed packages and apps with something like:
+General settings live in `default.config.yml`. The full Homebrew CLI package and GUI app lists live in `tasks/homebrew.yml`, and the pipx-installed Python package list lives in `tasks/pipx.yml`.
+
+You can override these defaults by creating a `config.yml` file and setting the overrides in that file. Package overrides replace the corresponding default list; use `[]` for an empty list. For example, you can customize the installed packages and apps with something like:
 
 ```yaml
 homebrew_installed_packages:
@@ -149,7 +151,7 @@ To install and configure only GitHub CLI on a Mac with Homebrew installed, run:
 ansible-playbook main.yml --tags gh
 ```
 
-Set `configure_gh: false` in `config.yml` to skip these tasks. The default Homebrew package list still includes `gh`.
+Set `configure_gh: false` in `config.yml` to skip these tasks. The default Homebrew package list in `tasks/homebrew.yml` still includes `gh`.
 
 ## Full / From-scratch setup guide
 
