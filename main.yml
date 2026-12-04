@@ -27,6 +27,11 @@
       tags: ['dock']
 
   tasks:
+    - import_tasks: tasks/gh.yml
+      when: configure_gh
+      become: false
+      tags: ['gh']
+
     - import_tasks: tasks/oh-my-zsh.yml
       when: configure_ohmyzsh
       tags: ['oh-my-zsh']

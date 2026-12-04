@@ -3,6 +3,7 @@ configure_osx: true
 configure_ohmyzsh: true
 configure_starship: true
 configure_uv: true
+configure_gh: true
 
 # Set to 'true' to configure the Dock via dockutil.
 configure_dock: true

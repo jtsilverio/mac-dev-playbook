@@ -42,7 +42,7 @@ If you need to supply an SSH password (if you don't use SSH keys), make sure to 
 
 ### Running a specific set of tagged tasks
 
-You can filter which part of the provisioning process to run by specifying a set of tags using `ansible-playbook`'s `--tags` flag. The tags available are `dotfiles`, `homebrew`, `mas`, `extra-packages` and `osx`.
+You can filter which part of the provisioning process to run by specifying a set of tags using `ansible-playbook`'s `--tags` flag. The tags available include `dotfiles`, `homebrew`, `mas`, `extra-packages`, `osx`, and `gh`.
 
     ansible-playbook main.yml -K --tags "dotfiles,homebrew"
 
@@ -138,6 +138,18 @@ Packages (installed with Homebrew):
 My [dotfiles](https://github.com/geerlingguy/dotfiles) are also installed into the current user's home directory, including the `.osx` dotfile for configuring many aspects of macOS for better performance and ease of use. You can disable dotfiles management by setting `configure_dotfiles: no` in your configuration.
 
 Finally, there are a few other preferences and settings added on for various apps and services.
+
+### GitHub CLI
+
+By default, the playbook ensures `gh` is installed and runs `gh config set expiring_credentials enabled` for the provisioning user when needed. This requires GitHub CLI 2.103.0 or newer and enables expiring, automatically refreshed credentials for future sign-ins. Signing in and replacing existing credentials remain manual.
+
+To install and configure only GitHub CLI on a Mac with Homebrew installed, run:
+
+```sh
+ansible-playbook main.yml --tags gh
+```
+
+Set `configure_gh: false` in `config.yml` to skip these tasks. The default Homebrew package list still includes `gh`.
 
 ## Full / From-scratch setup guide
 

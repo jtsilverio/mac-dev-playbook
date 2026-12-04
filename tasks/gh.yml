@@ -1,0 +1,18 @@
+---
+- name: Ensure GitHub CLI is installed.
+  community.general.homebrew:
+    name: gh
+    state: present
+  register: gh_install
+
+- name: Read GitHub CLI expiring credentials preference.
+  command: gh config get expiring_credentials
+  register: gh_expiring_credentials
+  changed_when: false
+  check_mode: false
+  when: not (ansible_check_mode and gh_install.changed)
+
+- name: Enable GitHub CLI expiring credentials.
+  command: gh config set expiring_credentials enabled
+  when: gh_expiring_credentials.stdout | default('') | trim != 'enabled'
+  changed_when: true
