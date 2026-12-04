@@ -21,6 +21,18 @@ This playbook installs and configures most of the software I use on my Mac for w
 
 > Note: If some Homebrew commands fail, you might need to agree to Xcode's license or fix some other Brew issue. Run `brew doctor` to see if this is the case.
 
+### Using Make
+
+Run these commands from the repository directory after installing Ansible:
+
+| Command | Behavior |
+| --- | --- |
+| `make deps` | Install the Ansible roles and collections listed in `requirements.yml`. |
+| `make dry-run` | Install dependencies, then preview playbook changes using Ansible check mode (`--check`). |
+| `make run` or `make` | Install dependencies, then apply the playbook. |
+
+Both playbook targets prompt for your macOS account password. Dependency installation runs normally during `make dry-run`; only the playbook uses check mode.
+
 ### Use with a remote Mac
 
 You can use this playbook to manage other Macs as well; the playbook doesn't even need to be run from a Mac at all! If you want to manage a remote Mac, either another Mac on your network, or a hosted Mac like the ones from [MacStadium](https://www.macstadium.com), you just need to make sure you can connect to it with SSH:
